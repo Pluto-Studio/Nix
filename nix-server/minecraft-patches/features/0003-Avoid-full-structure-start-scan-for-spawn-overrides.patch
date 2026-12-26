@@ -10,7 +10,7 @@ This is not strictly behaviourally equivalent, since the old code would continue
 but the actual spawn override decision only depends on whether any matching start exists, so the selected mob list remains unchanged while avoiding unnecessary chunk work on this hot path.
 
 diff --git a/net/minecraft/world/level/StructureManager.java b/net/minecraft/world/level/StructureManager.java
-index 3872f3f077550db22d11bfd36b88bbdbd8f6d319..f5244b59106bf3d3ebc86e29f2c53d17be9f2e9b 100644
+index 3872f3f077550db22d11bfd36b88bbdbd8f6d319..68327a0f4d8662de0a63e1a045aa107e0b582219 100644
 --- a/net/minecraft/world/level/StructureManager.java
 +++ b/net/minecraft/world/level/StructureManager.java
 @@ -84,6 +84,19 @@ public class StructureManager {
@@ -22,7 +22,7 @@ index 3872f3f077550db22d11bfd36b88bbdbd8f6d319..f5244b59106bf3d3ebc86e29f2c53d17
 +        for (long key : referencesForStructure) {
 +            ChunkPos chunkPos = ChunkPos.unpack(key);
 +            StructureStart start = this.getStartForStructure(structure, this.level.getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.STRUCTURE_STARTS));
-+            if (start != null && start.isValid() && condition.test(start)) {
++            if (start != null && condition.test(start)) {
 +                return true;
 +            }
 +        }
