@@ -13,11 +13,11 @@ Two edge cases currently not used by vanilla behavior implementation differ from
 Vanilla behavior priority semantics should be preserved.
 
 diff --git a/net/minecraft/world/entity/ai/Brain.java b/net/minecraft/world/entity/ai/Brain.java
-index 2b22bbfac4e324969e7cff368c690ee915d33a66..59f2c7868b8684feca0f4f60ad08135fa17add2c 100644
+index 79b92f81f97c99e30109cf67299b255b028f1e21..7d6ef5a5eb2970488fac916a92e2ad40cd7f114d 100644
 --- a/net/minecraft/world/entity/ai/Brain.java
 +++ b/net/minecraft/world/entity/ai/Brain.java
-@@ -47,6 +47,10 @@ public class Brain<E extends LivingEntity> {
-     private final Set<Activity> activeActivities = Sets.newHashSet();
+@@ -50,6 +50,10 @@ public class Brain<E extends LivingEntity> {
+     private final Set<Activity> activeActivities = new HashSet<>();
      private Activity defaultActivity = Activity.IDLE;
      private long lastScheduleUpdate = -9999L;
 +    // Nix start - Cache behaviors in scan order to avoid iterator allocation
@@ -27,7 +27,7 @@ index 2b22bbfac4e324969e7cff368c690ee915d33a66..59f2c7868b8684feca0f4f60ad08135f
  
      public static <E extends LivingEntity> Brain.Provider<E> provider(final Collection<? extends SensorType<? extends Sensor<? super E>>> sensorTypes) {
          return new Brain.Provider<>(ImmutableList.of(), sensorTypes, var0 -> List.of());
-@@ -268,15 +272,14 @@ public class Brain<E extends LivingEntity> {
+@@ -271,15 +275,14 @@ public class Brain<E extends LivingEntity> {
      public List<BehaviorControl<? super E>> getRunningBehaviors() {
          List<BehaviorControl<? super E>> runningBehaviours = new ObjectArrayList<>();
  
@@ -49,8 +49,8 @@ index 2b22bbfac4e324969e7cff368c690ee915d33a66..59f2c7868b8684feca0f4f60ad08135f
  
          return runningBehaviours;
      }
-@@ -371,11 +374,17 @@ public class Brain<E extends LivingEntity> {
-                 .computeIfAbsent(activity, key -> Sets.newLinkedHashSet())
+@@ -374,11 +377,17 @@ public class Brain<E extends LivingEntity> {
+                 .computeIfAbsent(activity, key -> new LinkedHashSet<>())
                  .add(behavior);
          }
 +
@@ -67,7 +67,7 @@ index 2b22bbfac4e324969e7cff368c690ee915d33a66..59f2c7868b8684feca0f4f60ad08135f
      }
  
      public boolean isActive(final Activity activity) {
-@@ -402,35 +411,59 @@ public class Brain<E extends LivingEntity> {
+@@ -405,35 +414,59 @@ public class Brain<E extends LivingEntity> {
      public void stopAll(final ServerLevel level, final E body) {
          long timestamp = body.level().getGameTime();
  

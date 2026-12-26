@@ -5,10 +5,10 @@ Subject: [PATCH] Avoid ChunkPos allocation in NaturalSpawner distance check
 
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 8389d812b2d80a122fd1945b3182c08cdeda7d1c..36308ae7e2e2e8af3b2682399f0a8ea5daa2c1d1 100644
+index 088a2b73113a7dca4406dd5c1b18e9bea5523529..03f0ff2cbcf7de0df15d9ea2a50d7c0ebe4e363d 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -2985,6 +2985,23 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2961,6 +2961,23 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          // Paper end - rewrite chunk system
      }
  
@@ -33,7 +33,7 @@ index 8389d812b2d80a122fd1945b3182c08cdeda7d1c..36308ae7e2e2e8af3b2682399f0a8ea5
      public FeatureFlagSet enabledFeatures() {
          return this.server.getWorldData().enabledFeatures();
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index e44cf4de2de786e83ada649c3b984cb308d7cc89..c673501e04c053de141848d22bdfad508b5acecc 100644
+index 77ee05761f34fd7f2f70062be829456a619ba6bc..870f0db6f07f246eeb13b0ca2a817acbade2ca34 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
 @@ -362,8 +362,12 @@ public final class NaturalSpawner {

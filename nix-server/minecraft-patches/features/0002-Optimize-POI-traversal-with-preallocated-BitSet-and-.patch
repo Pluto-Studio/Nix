@@ -9,7 +9,7 @@ Replace the visited LongOpenHashSet with a BitSet and switch the queue walk to a
 This preserves the existing traversal/return behaviour while reducing temporary allocations and System.arraycopy overhead on hot villager POI lookups.
 
 diff --git a/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java b/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
-index 85d80b3952a76b0ca7f67401a659cf35dd55b082..efc97c79ed3324250da2f7450aafb1919b3cfcf5 100644
+index 638f5cdd62c03edc6333e973a3875444dad8f8da..c596b2f356b1f87afa736e8f312b70883bce557d 100644
 --- a/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
 +++ b/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
 @@ -111,18 +111,30 @@ public final class PoiAccess {
@@ -24,7 +24,7 @@ index 85d80b3952a76b0ca7f67401a659cf35dd55b082..efc97c79ed3324250da2f7450aafb191
 +        // Nix end - Optimize POI traversal with preallocated BitSet and queue
 +
          final int centerX = sourcePosition.getX() >> 4;
-         final int centerY = Mth.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
+         final int centerY = Math.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
          final int centerZ = sourcePosition.getZ() >> 4;
          final long centerKey = CoordinateUtils.getChunkSectionKey(centerX, centerY, centerZ);
  
@@ -84,7 +84,7 @@ index 85d80b3952a76b0ca7f67401a659cf35dd55b082..efc97c79ed3324250da2f7450aafb191
 +        // Nix end - Optimize POI traversal with preallocated BitSet and queue
 +
          final int centerX = sourcePosition.getX() >> 4;
-         final int centerY = Mth.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
+         final int centerY = Math.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
          final int centerZ = sourcePosition.getZ() >> 4;
          final long centerKey = CoordinateUtils.getChunkSectionKey(centerX, centerY, centerZ);
  

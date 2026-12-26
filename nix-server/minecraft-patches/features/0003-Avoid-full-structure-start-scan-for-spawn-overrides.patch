@@ -10,7 +10,7 @@ This is not strictly behaviourally equivalent, since the old code would continue
 but the actual spawn override decision only depends on whether any matching start exists, so the selected mob list remains unchanged while avoiding unnecessary chunk work on this hot path.
 
 diff --git a/net/minecraft/world/level/StructureManager.java b/net/minecraft/world/level/StructureManager.java
-index e355f7c04aefed172776edfccc584f112808e3d7..ef9b7de501962a0dba6e6361e251ab6b5e7ea74f 100644
+index 3872f3f077550db22d11bfd36b88bbdbd8f6d319..f5244b59106bf3d3ebc86e29f2c53d17be9f2e9b 100644
 --- a/net/minecraft/world/level/StructureManager.java
 +++ b/net/minecraft/world/level/StructureManager.java
 @@ -84,6 +84,19 @@ public class StructureManager {
@@ -34,10 +34,10 @@ index e355f7c04aefed172776edfccc584f112808e3d7..ef9b7de501962a0dba6e6361e251ab6b
          return chunk.getStartForStructure(structure);
      }
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index cc4800823c20e8ecbf0b4d74fd85a22bcb70c74c..fe6c0b2a076665cd7027d23f6448834a884aa7f4 100644
+index 4b423b51d05d9b7e1c151d512c80a9632d59bc80..02ae98c022a4ce73ef67ba89d0ef66a168bf2ac9 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
-@@ -560,18 +560,14 @@ public abstract class ChunkGenerator {
+@@ -637,18 +637,14 @@ public abstract class ChunkGenerator {
              Structure structure = entry.getKey();
              StructureSpawnOverride override = structure.spawnOverrides().get(mobCategory);
              if (override != null) {

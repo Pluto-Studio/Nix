@@ -5,10 +5,10 @@ Subject: [PATCH] Avoid unbounded pushable entity lookup
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 23297b54c74684765f90e9e599d051a44357e9a5..d320b9074faa3acf8f3ea4e881d63693e271d1bb 100644
+index a6033a07a90b4a2e95f66f18a64408cb89ec9402..036f2caf7945bbd00aa290de7ed099ff334f6cbf 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -3897,7 +3897,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3922,7 +3922,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              return;
          }
          // Paper end - don't run getEntities if we're not going to use its result
@@ -20,7 +20,7 @@ index 23297b54c74684765f90e9e599d051a44357e9a5..d320b9074faa3acf8f3ea4e881d63693
          if (!pushableEntities.isEmpty()) {
              if (this.level() instanceof ServerLevel serverLevel) {
                  // Paper - don't run getEntities if we're not going to use its result; moved up
-@@ -3910,6 +3913,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3935,6 +3938,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                          }
                      }
  
@@ -35,10 +35,10 @@ index 23297b54c74684765f90e9e599d051a44357e9a5..d320b9074faa3acf8f3ea4e881d63693
                          this.hurtServer(serverLevel, this.damageSources().cramming(), 6.0F);
                      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 21878bd770f6c0bc10dd0a67be5bd94d7e16f741..d356a19c45a013f0fd2fb47650f6f695386a1d33 100644
+index d2034dfcc35c0d5b2fa16ad174999b8dd28f004f..5bcfa2e9297258c2dc087365130b1dd90f190056 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -1910,6 +1910,24 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1920,6 +1920,24 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          return this.getEntities(pusher, boundingBox, EntitySelector.pushableBy(pusher));
      }
  

@@ -7,10 +7,10 @@ Replace the traversal scratch set used by Entity#checkInsideBlocks with a LongAr
 Entity block-intersection traversal is capped at 16 movement iterations, so the scratch set usually remains small enough for linear lookup to be cheaper than a LongOpenHashSet.
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index db60944f47d99ec8b213066f4939418a87d8c26e..c2d5526c0077ac5ad4f39ee85f32c26e78c483ba 100644
+index 8c1ab6bb8b03ecba4ee26544e583fd391e0c5731..f256900a2370aefdb77d6ba9c7dd99d9d9b28d68 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -358,6 +358,7 @@ public abstract class Entity
+@@ -353,6 +353,7 @@ public abstract class Entity
      private final ArrayDeque<Entity.Movement> movementThisTick = new ArrayDeque<>(100);
      private final List<Entity.Movement> finalMovementsThisTick = new ObjectArrayList<>();
      private final LongSet visitedBlocks = new LongOpenHashSet();
@@ -18,7 +18,7 @@ index db60944f47d99ec8b213066f4939418a87d8c26e..c2d5526c0077ac5ad4f39ee85f32c26e
      protected final InsideBlockEffectApplier.StepBasedCollector insideEffectCollector = new InsideBlockEffectApplier.StepBasedCollector();
      protected final InterpolationHandler interpolationHandler;
      private CustomData customData = CustomData.EMPTY;
-@@ -1879,10 +1880,13 @@ public abstract class Entity
+@@ -1862,10 +1863,13 @@ public abstract class Entity
          boolean debugEntityBlockIntersections = this.level instanceof ServerLevel serverLevel
              && serverLevel.getServer().debugSubscribers().hasAnySubscriberFor(DebugSubscriptions.ENTITY_BLOCK_INTERSECTIONS);
          AtomicInteger iterations = new AtomicInteger();
@@ -34,7 +34,7 @@ index db60944f47d99ec8b213066f4939418a87d8c26e..c2d5526c0077ac5ad4f39ee85f32c26e
                  if (!this.isAlive()) {
                      return false;
 diff --git a/net/minecraft/world/level/BlockGetter.java b/net/minecraft/world/level/BlockGetter.java
-index 2a4c928281c7e455d6f210aeb599881855d328f8..e03710c5d9823facb584e24800af918a485500f5 100644
+index 1a6b7566b74f94ae08eb79ddd85316c35554d07f..5f56657184ed962250f33a8beb6d6963d34ab6fa 100644
 --- a/net/minecraft/world/level/BlockGetter.java
 +++ b/net/minecraft/world/level/BlockGetter.java
 @@ -217,30 +217,59 @@ public interface BlockGetter extends LevelHeightAccessor {
